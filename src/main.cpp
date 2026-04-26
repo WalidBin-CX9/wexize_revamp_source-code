@@ -7,7 +7,6 @@
 #include <Core/Core.hpp>
 #include <Gui/gui.hpp>
 
-#include <Security/Api/api.hpp>
 
 #include <winternl.h>
 #include <windows.h>
@@ -142,10 +141,6 @@ int APIENTRY WinMain( HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdline, int cm
 			g_Offsets.CurrentBuild = 1604;
 		}
 		
-		std::thread( &AntiCrack::DoProtect ).detach( );
-		GetOffsets();
-		Gui::cOverlay.Render( );
-		return 0;
 	}
 
 	return 0;
